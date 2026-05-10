@@ -827,6 +827,7 @@ public class TownsManager {
                     town.getLevel() + " → " + (town.getLevel() + 1)));
             town.setLevel(town.getLevel() + 1);
             town.setMoney(townBalance.subtract(price));
+            plugin.fireEvent(plugin.getTownLevelEvent(town, town.getLevel() + 1));
             levelUpLock.remove(town.getId());
             currencyLock.remove(user.getUuid());
             return true;

@@ -83,6 +83,12 @@ public interface BukkitEventDispatcher extends EventDispatcher {
 
     @Override
     @NotNull
+    default ITownLevelEvent getTownLevelEvent(@NotNull Town town, int level) {
+        return new TownLevelEvent(town, level);
+    }
+
+    @Override
+    @NotNull
     default ITownWarCreateEvent getTownWarCreateEvent(@NotNull Town townAttacking, @NotNull Town townDefending, @NotNull War war) {
         return new TownWarCreateEvent(townAttacking, townDefending, war);
     }
