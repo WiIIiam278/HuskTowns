@@ -93,6 +93,9 @@ public interface EventDispatcher {
     ITownUpdateEvent getTownUpdateEvent(@NotNull Town town);
 
     @NotNull
+    ITownLevelEvent getTownLevelEvent(@NotNull Town town, int level);
+
+    @NotNull
     ITownWarCreateEvent getTownWarCreateEvent(@NotNull Town townAttacking, @NotNull Town townDefending, @NotNull War war);
 
     @NotNull ITownWarEndEvent getTownWarEndEvent(@NotNull Town attackingTown, @NotNull Town defendingTown,
